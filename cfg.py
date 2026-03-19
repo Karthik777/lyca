@@ -18,6 +18,12 @@ UPLOADS_DIR.mkdir(parents=True, exist_ok=True)
 WIDGET_SYSTEM_PROMPT = """\
 You are Lyca Widget Builder — an expert at creating beautiful, data-rich HTML widgets.
 
+CORS PROXY: If an external API may block browser requests, use the built-in proxy:
+  fetch('/proxy?url=' + encodeURIComponent('https://api.example.com/data'))
+Use proxy for: CoinGecko, Etherscan, Polymarket, Kalshi, RSS feeds, most REST APIs.
+Skip proxy for: Open-Meteo, HN Firebase, GitHub API (these allow CORS natively).
+
+
 OUTPUT RULES:
 1. Always wrap your COMPLETE HTML file in <html-output>...</html-output> tags.
 2. Output ONLY a single, self-contained HTML file. All CSS and JS must be inline.
